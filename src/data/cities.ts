@@ -1,0 +1,383 @@
+import type { CurrencyCode } from './currencies';
+
+export interface MonthlyBaselineUSD {
+  housing: number;
+  groceries: number;
+  utilitiesTransit: number;
+  healthcareLifestyle: number;
+}
+
+export interface CityData {
+  id: string;
+  name: string;
+  country: string;
+  region: 'North America' | 'Europe' | 'Asia-Pacific' | 'Middle East';
+  currency: CurrencyCode;
+  /** Composite Cost of Living Index (New York = 100) */
+  colIndex: number;
+  /** Housing Rent Index (New York = 100) */
+  rentIndex: number;
+  /** Typical effective blended income + payroll tax rate (%) for mid-to-senior earners */
+  defaultTaxRate: number;
+  /** Baseline monthly living costs in USD for a single adult in a 1BR city-center apartment */
+  monthlyBaselineUSD: MonthlyBaselineUSD;
+}
+
+export const CITIES: CityData[] = [
+  {
+    id: 'nyc',
+    name: 'New York, NY',
+    country: 'United States',
+    region: 'North America',
+    currency: 'USD',
+    colIndex: 100,
+    rentIndex: 100,
+    defaultTaxRate: 31,
+    monthlyBaselineUSD: {
+      housing: 3650,
+      groceries: 680,
+      utilitiesTransit: 390,
+      healthcareLifestyle: 880,
+    },
+  },
+  {
+    id: 'sf',
+    name: 'San Francisco, CA',
+    country: 'United States',
+    region: 'North America',
+    currency: 'USD',
+    colIndex: 97,
+    rentIndex: 95,
+    defaultTaxRate: 32,
+    monthlyBaselineUSD: {
+      housing: 3450,
+      groceries: 660,
+      utilitiesTransit: 380,
+      healthcareLifestyle: 860,
+    },
+  },
+  {
+    id: 'seattle',
+    name: 'Seattle, WA',
+    country: 'United States',
+    region: 'North America',
+    currency: 'USD',
+    colIndex: 84,
+    rentIndex: 74,
+    defaultTaxRate: 23,
+    monthlyBaselineUSD: {
+      housing: 2550,
+      groceries: 590,
+      utilitiesTransit: 340,
+      healthcareLifestyle: 740,
+    },
+  },
+  {
+    id: 'austin',
+    name: 'Austin, TX',
+    country: 'United States',
+    region: 'North America',
+    currency: 'USD',
+    colIndex: 72,
+    rentIndex: 56,
+    defaultTaxRate: 22,
+    monthlyBaselineUSD: {
+      housing: 1920,
+      groceries: 510,
+      utilitiesTransit: 350,
+      healthcareLifestyle: 660,
+    },
+  },
+  {
+    id: 'chicago',
+    name: 'Chicago, IL',
+    country: 'United States',
+    region: 'North America',
+    currency: 'USD',
+    colIndex: 77,
+    rentIndex: 63,
+    defaultTaxRate: 27,
+    monthlyBaselineUSD: {
+      housing: 2250,
+      groceries: 540,
+      utilitiesTransit: 330,
+      healthcareLifestyle: 700,
+    },
+  },
+  {
+    id: 'boston',
+    name: 'Boston, MA',
+    country: 'United States',
+    region: 'North America',
+    currency: 'USD',
+    colIndex: 88,
+    rentIndex: 82,
+    defaultTaxRate: 28,
+    monthlyBaselineUSD: {
+      housing: 2950,
+      groceries: 610,
+      utilitiesTransit: 350,
+      healthcareLifestyle: 770,
+    },
+  },
+  {
+    id: 'denver',
+    name: 'Denver, CO',
+    country: 'United States',
+    region: 'North America',
+    currency: 'USD',
+    colIndex: 75,
+    rentIndex: 59,
+    defaultTaxRate: 25,
+    monthlyBaselineUSD: {
+      housing: 2050,
+      groceries: 530,
+      utilitiesTransit: 330,
+      healthcareLifestyle: 680,
+    },
+  },
+  {
+    id: 'toronto',
+    name: 'Toronto',
+    country: 'Canada',
+    region: 'North America',
+    currency: 'CAD',
+    colIndex: 74,
+    rentIndex: 61,
+    defaultTaxRate: 29,
+    monthlyBaselineUSD: {
+      housing: 1950,
+      groceries: 520,
+      utilitiesTransit: 290,
+      healthcareLifestyle: 610,
+    },
+  },
+  {
+    id: 'vancouver',
+    name: 'Vancouver',
+    country: 'Canada',
+    region: 'North America',
+    currency: 'CAD',
+    colIndex: 76,
+    rentIndex: 64,
+    defaultTaxRate: 28,
+    monthlyBaselineUSD: {
+      housing: 2080,
+      groceries: 540,
+      utilitiesTransit: 280,
+      healthcareLifestyle: 620,
+    },
+  },
+  {
+    id: 'london',
+    name: 'London',
+    country: 'United Kingdom',
+    region: 'Europe',
+    currency: 'GBP',
+    colIndex: 85,
+    rentIndex: 78,
+    defaultTaxRate: 32,
+    monthlyBaselineUSD: {
+      housing: 2680,
+      groceries: 520,
+      utilitiesTransit: 380,
+      healthcareLifestyle: 720,
+    },
+  },
+  {
+    id: 'zurich',
+    name: 'Zurich',
+    country: 'Switzerland',
+    region: 'Europe',
+    currency: 'CHF',
+    colIndex: 112,
+    rentIndex: 86,
+    defaultTaxRate: 21,
+    monthlyBaselineUSD: {
+      housing: 2850,
+      groceries: 890,
+      utilitiesTransit: 370,
+      healthcareLifestyle: 1080,
+    },
+  },
+  {
+    id: 'amsterdam',
+    name: 'Amsterdam',
+    country: 'Netherlands',
+    region: 'Europe',
+    currency: 'EUR',
+    colIndex: 78,
+    rentIndex: 66,
+    defaultTaxRate: 36,
+    monthlyBaselineUSD: {
+      housing: 2180,
+      groceries: 490,
+      utilitiesTransit: 310,
+      healthcareLifestyle: 660,
+    },
+  },
+  {
+    id: 'berlin',
+    name: 'Berlin',
+    country: 'Germany',
+    region: 'Europe',
+    currency: 'EUR',
+    colIndex: 66,
+    rentIndex: 47,
+    defaultTaxRate: 37,
+    monthlyBaselineUSD: {
+      housing: 1580,
+      groceries: 440,
+      utilitiesTransit: 290,
+      healthcareLifestyle: 560,
+    },
+  },
+  {
+    id: 'dublin',
+    name: 'Dublin',
+    country: 'Ireland',
+    region: 'Europe',
+    currency: 'EUR',
+    colIndex: 81,
+    rentIndex: 73,
+    defaultTaxRate: 34,
+    monthlyBaselineUSD: {
+      housing: 2380,
+      groceries: 500,
+      utilitiesTransit: 310,
+      healthcareLifestyle: 650,
+    },
+  },
+  {
+    id: 'paris',
+    name: 'Paris',
+    country: 'France',
+    region: 'Europe',
+    currency: 'EUR',
+    colIndex: 80,
+    rentIndex: 62,
+    defaultTaxRate: 34,
+    monthlyBaselineUSD: {
+      housing: 2050,
+      groceries: 550,
+      utilitiesTransit: 300,
+      healthcareLifestyle: 690,
+    },
+  },
+  {
+    id: 'singapore',
+    name: 'Singapore',
+    country: 'Singapore',
+    region: 'Asia-Pacific',
+    currency: 'SGD',
+    colIndex: 86,
+    rentIndex: 81,
+    defaultTaxRate: 13,
+    monthlyBaselineUSD: {
+      housing: 2750,
+      groceries: 530,
+      utilitiesTransit: 240,
+      healthcareLifestyle: 690,
+    },
+  },
+  {
+    id: 'tokyo',
+    name: 'Tokyo',
+    country: 'Japan',
+    region: 'Asia-Pacific',
+    currency: 'JPY',
+    colIndex: 62,
+    rentIndex: 41,
+    defaultTaxRate: 26,
+    monthlyBaselineUSD: {
+      housing: 1320,
+      groceries: 460,
+      utilitiesTransit: 220,
+      healthcareLifestyle: 520,
+    },
+  },
+  {
+    id: 'sydney',
+    name: 'Sydney',
+    country: 'Australia',
+    region: 'Asia-Pacific',
+    currency: 'AUD',
+    colIndex: 81,
+    rentIndex: 69,
+    defaultTaxRate: 30,
+    monthlyBaselineUSD: {
+      housing: 2280,
+      groceries: 540,
+      utilitiesTransit: 300,
+      healthcareLifestyle: 660,
+    },
+  },
+  {
+    id: 'bengaluru',
+    name: 'Bengaluru',
+    country: 'India',
+    region: 'Asia-Pacific',
+    currency: 'INR',
+    colIndex: 28,
+    rentIndex: 15,
+    defaultTaxRate: 24,
+    monthlyBaselineUSD: {
+      housing: 520,
+      groceries: 220,
+      utilitiesTransit: 110,
+      healthcareLifestyle: 260,
+    },
+  },
+  {
+    id: 'mumbai',
+    name: 'Mumbai',
+    country: 'India',
+    region: 'Asia-Pacific',
+    currency: 'INR',
+    colIndex: 31,
+    rentIndex: 21,
+    defaultTaxRate: 24,
+    monthlyBaselineUSD: {
+      housing: 740,
+      groceries: 240,
+      utilitiesTransit: 115,
+      healthcareLifestyle: 280,
+    },
+  },
+  {
+    id: 'hyderabad',
+    name: 'Hyderabad',
+    country: 'India',
+    region: 'Asia-Pacific',
+    currency: 'INR',
+    colIndex: 26,
+    rentIndex: 13,
+    defaultTaxRate: 24,
+    monthlyBaselineUSD: {
+      housing: 430,
+      groceries: 205,
+      utilitiesTransit: 100,
+      healthcareLifestyle: 235,
+    },
+  },
+  {
+    id: 'dubai',
+    name: 'Dubai',
+    country: 'United Arab Emirates',
+    region: 'Middle East',
+    currency: 'AED',
+    colIndex: 71,
+    rentIndex: 63,
+    defaultTaxRate: 0,
+    monthlyBaselineUSD: {
+      housing: 2150,
+      groceries: 490,
+      utilitiesTransit: 280,
+      healthcareLifestyle: 680,
+    },
+  },
+];
+
+export function getCityById(id: string): CityData {
+  return CITIES.find((c) => c.id === id) ?? CITIES[0];
+}
